@@ -31,6 +31,11 @@ export function createApp() {
       return;
     }
 
+    if (completed !== undefined && typeof completed !== 'boolean') {
+      res.status(400).json({ error: 'Completed must be a boolean' });
+      return;
+    }
+
     const todo: Todo = {
       id: nextId++,
       title,
@@ -84,6 +89,10 @@ export function createApp() {
     }
 
     if (completed !== undefined) {
+      if (typeof completed !== 'boolean') {
+        res.status(400).json({ error: 'Completed must be a boolean' });
+        return;
+      }
       todo.completed = completed;
     }
 
