@@ -160,6 +160,15 @@ describe('PUT /todos/:id', () => {
     expect(res.body.error).toBeDefined();
   });
 
+  it('should return 400 for non-numeric id', async () => {
+    const res = await request(app)
+      .put('/todos/abc')
+      .send({ title: 'Updated' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBeDefined();
+  });
+
   it('should return 400 when updating title to empty string', async () => {
     await request(app).post('/todos').send({ title: 'Valid' });
 
@@ -199,6 +208,13 @@ describe('DELETE /todos/:id', () => {
     const res = await request(app).delete('/todos/999');
 
     expect(res.status).toBe(404);
+    expect(res.body.error).toBeDefined();
+  });
+
+  it('should return 400 for non-numeric id', async () => {
+    const res = await request(app).delete('/todos/abc');
+
+    expect(res.status).toBe(400);
     expect(res.body.error).toBeDefined();
   });
 
